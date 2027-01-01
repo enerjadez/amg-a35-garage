@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+.env*
+
+# not for this repo: car scans, photos, manual pages
+/scans/
+*.pdf
+*.heic
+*.jpg
+*.jpeg
