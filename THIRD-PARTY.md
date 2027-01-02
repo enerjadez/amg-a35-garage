@@ -6,7 +6,14 @@ This project follows the same split as [garage](https://github.com/iprotsiuk/gar
 |---|---|---|
 | App code, tools and guides | `index.html`, `app.css`, `js/`, `scripts/`, `README.md` | MIT, see `LICENSE` |
 | Library: parts, jobs, procedures, the approximate 3D model | `data/`, `model/`, `model-src/` | CC BY-SA 4.0, see `LICENSE-CC-BY-SA` |
-| three.js and OrbitControls | `lib/` | MIT, `lib/three-license.txt` |
+| three.js, OrbitControls, GLTFLoader, RGBELoader and BufferGeometryUtils | `lib/` | MIT, `lib/three-license.txt` |
+
+## Showroom additions
+
+- GLTFLoader, RGBELoader and BufferGeometryUtils: three.js addons, MIT.
+- meshopt decoder: meshoptimizer, MIT, copyright (c) 2016-2022 Arseny Kapoulkin. See the header of lib/meshopt_decoder.module.js.
+- assets/auto_studio_softbox.hdr: procedurally generated studio environment, CC0.
+- assets/a35_v5.glb: showroom geometry generated with Tencent Hunyuan3D 2.1 and refined in Blender, subject to the Tencent Hunyuan 3D 2.1 Community License Agreement.
 
 ## Garage
 
