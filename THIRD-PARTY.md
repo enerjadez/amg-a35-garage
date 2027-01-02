@@ -15,7 +15,7 @@ This project follows the same split as [garage](https://github.com/iprotsiuk/gar
 - assets/auto_studio_softbox.hdr: procedurally generated studio environment, CC0.
 - assets/a35_v5.glb: showroom geometry generated with Tencent Hunyuan3D 2.1 and refined in Blender, subject to the Tencent Hunyuan 3D 2.1 Community License Agreement.
 - lib/rapier/: Rapier 3D 0.21.0 (`@dimforge/rapier3d-compat`), Apache-2.0. See `lib/rapier/LICENSE`.
-- Driving audio uses a CC0 VW Golf R exhaust recording by EverydaySounds, sliced into RPM layers. Credits are in `CREDITS.md`.
+- Driving audio uses CC0 and CC-BY exhaust, backfire and garage-impulse recordings, sliced into RPM loops and one-shots. Credits are in `CREDITS.md`.
 
 ## Garage
 

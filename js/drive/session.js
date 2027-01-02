@@ -65,6 +65,7 @@ export async function attachDriveSession(ctx) {
     state = "entering";
     try {
       await audio.unlock();
+      audio.playColdStart();
     } catch (err) {
       console.warn("Audio unavailable", err);
     }

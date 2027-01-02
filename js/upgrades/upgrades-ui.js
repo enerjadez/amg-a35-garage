@@ -8,7 +8,7 @@ export function createUpgradesUi(panel, catalog, store, hooks) {
       </div>
       <button type="button" id="upg-close" aria-label="Close">✕</button>
     </header>
-    <p class="upg-lead">Each system retunes the same M260 synth: pipe resonances, muffler damping, valve path and overrun crackle. Stock stays the factory AMG Performance exhaust.</p>
+    <p class="upg-lead">Each exhaust changes the recorded engine: how open it is, how sharp the rasp is, and how hard it pops on a lift. Stock stays the quieter factory system.</p>
     <div class="upg-list" id="upg-list"></div>
     <div class="upg-row">
       <span>Valve</span>
@@ -30,7 +30,7 @@ export function createUpgradesUi(panel, catalog, store, hooks) {
       <button type="button" id="upg-preview">Preview rev</button>
       <button type="button" id="upg-reset">Reset to stock</button>
     </div>
-    <p class="upg-credits">Engine sound is layered from a CC0 VW Golf R exhaust recording by EverydaySounds, then lightly EQ’d per exhaust. See CREDITS.md.</p>
+    <p class="upg-credits">Engine loops, pops and bangs are cut from CC0 and CC-BY exhaust recordings. See CREDITS.md.</p>
   `;
 
   const list = panel.querySelector("#upg-list");
