@@ -1,5 +1,9 @@
 # AMG A35 garage
 
+The default page is the 3D showroom with the approved v5 Mercedes-AMG A35 model. Switch between Jupiter Red (589) and Patagonia Red metallic (993) using the paint controls or ?paint=jupiter and ?paint=patagonia. The original parts and repair guide is available at ?model=original (garage.html). The showroom model contains no image textures. The lighting is a procedurally generated CC0 studio HDR environment.
+
+## Original repair guide
+
 Interactive 3D repair and parts guide for the **2019 Mercedes-AMG A35 4MATIC** hatchback (W177), the first A35 release. Plain JavaScript and [three.js](https://threejs.org), with no build step and no framework.
 
 The app is modeled on [Garage by iprotsiuk and contributors](https://github.com/iprotsiuk/garage): orbit the car, hide the body, click a part, follow a job. This first pass is a shippable body, wheels, brakes, engine-bay outline and two jobs.
