@@ -14,6 +14,8 @@ This project follows the same split as [garage](https://github.com/iprotsiuk/gar
 - meshopt decoder: meshoptimizer, MIT, copyright (c) 2016-2022 Arseny Kapoulkin. See the header of lib/meshopt_decoder.module.js.
 - assets/auto_studio_softbox.hdr: procedurally generated studio environment, CC0.
 - assets/a35_v5.glb: showroom geometry generated with Tencent Hunyuan3D 2.1 and refined in Blender, subject to the Tencent Hunyuan 3D 2.1 Community License Agreement.
+- lib/rapier/: Rapier 3D 0.21.0 (`@dimforge/rapier3d-compat`), Apache-2.0. See `lib/rapier/LICENSE`.
+- Driving audio is original synthesis. Credits are in `CREDITS.md`.
 
 ## Garage
 

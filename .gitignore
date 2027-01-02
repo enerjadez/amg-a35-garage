@@ -6,6 +6,8 @@ __pycache__/
 
 # not for this repo: car scans, photos, manual pages
 /scans/
+/reference_only/
+*.tgz
 *.pdf
 *.heic
 *.jpg
