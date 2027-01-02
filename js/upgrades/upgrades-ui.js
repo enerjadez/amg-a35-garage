@@ -30,7 +30,7 @@ export function createUpgradesUi(panel, catalog, store, hooks) {
       <button type="button" id="upg-preview">Preview rev</button>
       <button type="button" id="upg-reset">Reset to stock</button>
     </div>
-    <p class="upg-credits">Sound is synthesized in the browser. No copyrighted recordings are shipped. Physics: Rapier (Apache-2.0). See CREDITS.md.</p>
+    <p class="upg-credits">Engine sound is layered from a CC0 VW Golf R exhaust recording by EverydaySounds, then lightly EQ’d per exhaust. See CREDITS.md.</p>
   `;
 
   const list = panel.querySelector("#upg-list");

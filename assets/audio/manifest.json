@@ -1,0 +1,210 @@
+{
+  "sampleRate": 48000,
+  "source": "golf_r",
+  "layers": [
+    {
+      "file": "on_0800.mp3",
+      "load": "on",
+      "rpm": 820,
+      "targetRpm": 800,
+      "sourceTime": 429.25,
+      "rms": 0.0676,
+      "slope": -120.0
+    },
+    {
+      "file": "off_0800.mp3",
+      "load": "off",
+      "rpm": 820,
+      "targetRpm": 800,
+      "sourceTime": 502.75,
+      "rms": 0.0272,
+      "slope": 0.0
+    },
+    {
+      "file": "on_1000.mp3",
+      "load": "on",
+      "rpm": 900,
+      "targetRpm": 1000,
+      "sourceTime": 142.75,
+      "rms": 0.0514,
+      "slope": 320.0
+    },
+    {
+      "file": "off_1000.mp3",
+      "load": "off",
+      "rpm": 900,
+      "targetRpm": 1000,
+      "sourceTime": 10.75,
+      "rms": 0.0552,
+      "slope": 0.0
+    },
+    {
+      "file": "on_1250.mp3",
+      "load": "on",
+      "rpm": 1280,
+      "targetRpm": 1250,
+      "sourceTime": 43.0,
+      "rms": 0.0634,
+      "slope": 340.0
+    },
+    {
+      "file": "off_1250.mp3",
+      "load": "off",
+      "rpm": 1260,
+      "targetRpm": 1250,
+      "sourceTime": 43.25,
+      "rms": 0.0629,
+      "slope": -140.0
+    },
+    {
+      "file": "on_1550.mp3",
+      "load": "on",
+      "rpm": 1440,
+      "targetRpm": 1550,
+      "sourceTime": 303.25,
+      "rms": 0.0692,
+      "slope": 0.0
+    },
+    {
+      "file": "off_1550.mp3",
+      "load": "off",
+      "rpm": 1540,
+      "targetRpm": 1550,
+      "sourceTime": 484.0,
+      "rms": 0.0441,
+      "slope": -140.0
+    },
+    {
+      "file": "on_1900.mp3",
+      "load": "on",
+      "rpm": 1900,
+      "targetRpm": 1900,
+      "sourceTime": 285.25,
+      "rms": 0.0695,
+      "slope": 340.0
+    },
+    {
+      "file": "off_1900.mp3",
+      "load": "off",
+      "rpm": 1900,
+      "targetRpm": 1900,
+      "sourceTime": 481.5,
+      "rms": 0.0827,
+      "slope": -60.0
+    },
+    {
+      "file": "on_2350.mp3",
+      "load": "on",
+      "rpm": 2340,
+      "targetRpm": 2350,
+      "sourceTime": 388.75,
+      "rms": 0.1452,
+      "slope": 240.0
+    },
+    {
+      "file": "off_2350.mp3",
+      "load": "off",
+      "rpm": 2340,
+      "targetRpm": 2350,
+      "sourceTime": 430.5,
+      "rms": 0.0575,
+      "slope": -40.0
+    },
+    {
+      "file": "on_2900.mp3",
+      "load": "on",
+      "rpm": 2900,
+      "targetRpm": 2900,
+      "sourceTime": 99.0,
+      "rms": 0.0433,
+      "slope": 140.0
+    },
+    {
+      "file": "off_2900.mp3",
+      "load": "off",
+      "rpm": 2900,
+      "targetRpm": 2900,
+      "sourceTime": 211.0,
+      "rms": 0.0627,
+      "slope": -60.0
+    },
+    {
+      "file": "on_3550.mp3",
+      "load": "on",
+      "rpm": 3540,
+      "targetRpm": 3550,
+      "sourceTime": 51.5,
+      "rms": 0.0331,
+      "slope": 80.0
+    },
+    {
+      "file": "off_3550.mp3",
+      "load": "off",
+      "rpm": 3520,
+      "targetRpm": 3550,
+      "sourceTime": 175.75,
+      "rms": 0.0384,
+      "slope": -120.0
+    },
+    {
+      "file": "on_4350.mp3",
+      "load": "on",
+      "rpm": 4380,
+      "targetRpm": 4350,
+      "sourceTime": 325.25,
+      "rms": 0.1436,
+      "slope": 340.0
+    },
+    {
+      "file": "off_4350.mp3",
+      "load": "off",
+      "rpm": 4580,
+      "targetRpm": 4350,
+      "sourceTime": 77.75,
+      "rms": 0.0286,
+      "slope": -40.0
+    },
+    {
+      "file": "on_5300.mp3",
+      "load": "on",
+      "rpm": 5320,
+      "targetRpm": 5300,
+      "sourceTime": 252.25,
+      "rms": 0.1494,
+      "slope": 340.0
+    },
+    {
+      "file": "off_5300.mp3",
+      "load": "off",
+      "rpm": 4940,
+      "targetRpm": 5300,
+      "sourceTime": 161.5,
+      "rms": 0.0392,
+      "slope": -340.0
+    },
+    {
+      "file": "on_6500.mp3",
+      "load": "on",
+      "rpm": 6500,
+      "targetRpm": 6500,
+      "sourceTime": 372.0,
+      "rms": 0.1143,
+      "slope": 200.0
+    },
+    {
+      "file": "off_6500.mp3",
+      "load": "off",
+      "rpm": 6520,
+      "targetRpm": 6500,
+      "sourceTime": 58.25,
+      "rms": 0.1118,
+      "slope": -40.0
+    }
+  ],
+  "pops": [
+    "pop_0.mp3",
+    "pop_1.mp3",
+    "pop_2.mp3",
+    "pop_3.mp3"
+  ]
+}

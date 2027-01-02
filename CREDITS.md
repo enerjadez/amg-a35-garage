@@ -6,11 +6,13 @@
 
 ## Engine and exhaust audio
 
-The driving soundtrack is an original AudioWorklet synthesizer written for this project. It models the Mercedes-AMG M260 2.0 turbo inline-four (firing order 1-3-4-2) with per-cylinder combustion pulses, twin-scroll collectors, a damped turbo stage, and digital-waveguide exhaust pipes. Exhaust presets retune those parameters from published descriptions of the factory AMG Performance exhaust and the Akrapovič, Milltek, Remus and Armytrix systems.
+The driving sound is a sample-based RPM-layer player. Loops were cut from one CC0 recording and are crossfaded by RPM, with separate on-load and off-load layers. Exhaust presets only apply gentle EQ, filtering and a light waveshaper on top of that recording. A few short overrun ticks were taken from lift-off moments in the same recording.
 
-No YouTube audio, game rips, or other copyrighted recordings are included. Reference clips were used only as written research targets, not as samples.
+| What | Author | Source | License | Changes |
+|---|---|---|---|---|
+| VW Golf R exhaust lap, Kyalami | EverydaySounds | [Freesound 268622](https://freesound.org/people/EverydaySounds/sounds/268622/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Cut into RPM loops and short overrun ticks, peak-normalised, encoded as MP3 for the browser. The Golf R is a 2.0 turbo inline-four, used here as the recorded stand-in for the A35 M260. |
 
-This build does not ship third-party engine recordings. If CC0 or CC-BY texture layers are added later, they will be listed here with author, title, source, license and edits.
+The Freesound file shipped here is the site’s HQ preview of that CC0 recording, because the original WAV requires a Freesound login. No YouTube audio is included.
 
 ## Showroom
 
