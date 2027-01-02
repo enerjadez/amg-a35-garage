@@ -3,6 +3,7 @@ import { OrbitControls } from "./lib/OrbitControls.js";
 import { GLTFLoader } from "./lib/GLTFLoader.js";
 import { RGBELoader } from "./lib/RGBELoader.js";
 import { MeshoptDecoder } from "./lib/meshopt_decoder.module.js";
+import { attachDriveSession } from "./js/drive/session.js";
 
 const params = new URLSearchParams(window.location.search);
 
@@ -127,7 +128,13 @@ function createContactShadow() {
   plane.position.y = 0.002;
   return plane;
 }
-scene.add(createContactShadow());
+const contactShadow = createContactShadow();
+scene.add(contactShadow);
+const carRoot = new THREE.Group();
+carRoot.name = "A35Root";
+scene.add(carRoot);
+let driveSession = null;
+const wheelMeshes = [];
 
 // Controlled low-glare key & rim lights (HDRI softboxes do the primary specular ribbons!)
 const keyLight = new THREE.DirectionalLight(0xfff6ee, 0.95);
@@ -208,13 +215,31 @@ if (!isOriginal) loader.load(activeModel.url, (gltf) => {
   scene.add(root);
   applyPaint(initialPaint);
   setCameraPreset(initialCam);
+  const movers = [...root.children];
+  for (const child of movers) carRoot.attach(child);
+  scene.remove(root);
+  for (const name of ["Wheel_FL", "Wheel_FR", "Wheel_RL", "Wheel_RR"]) {
+    const w = carRoot.getObjectByName(name);
+    if (w) wheelMeshes.push(w);
+  }
+  contactShadow.position.set(0, 0.002, 0);
   modelReady = true;
   checkReady();
+  attachDriveSession({
+    scene, camera, controls, renderer, carRoot, wheelMeshes, shadow: contactShadow,
+    paintKeep: () => applyPaint(document.getElementById("btn-patagonia").classList.contains("active") ? "patagonia" : "jupiter"),
+  }).then((session) => { driveSession = session; window.__DRIVE_SESSION__ = session; }).catch((err) => {
+    console.error(err);
+    statusEl.textContent = "Showroom ready · drive unavailable";
+  });
 });
 
 document.getElementById("btn-jupiter").addEventListener("click", () => applyPaint("jupiter"));
 document.getElementById("btn-patagonia").addEventListener("click", () => applyPaint("patagonia"));
-document.querySelectorAll("button[data-cam]").forEach((btn) => btn.addEventListener("click", () => setCameraPreset(btn.dataset.cam)));
+document.querySelectorAll("button[data-cam]").forEach((btn) => btn.addEventListener("click", () => {
+  if (driveSession && driveSession.state !== "orbit") return;
+  setCameraPreset(btn.dataset.cam);
+}));
 let isAgx = true;
 document.getElementById("btn-tone").addEventListener("click", (e) => {
   isAgx = !isAgx;
@@ -226,5 +251,10 @@ window.addEventListener("resize", () => {
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
-function animate() { requestAnimationFrame(animate); controls.update(); renderer.render(scene, camera); }
+function animate(now) {
+  requestAnimationFrame(animate);
+  if (driveSession) driveSession.frame(now || performance.now());
+  if (!driveSession || driveSession.state === "orbit") controls.update();
+  renderer.render(scene, camera);
+}
 animate();

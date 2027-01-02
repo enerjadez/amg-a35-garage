@@ -1,0 +1,71 @@
+.drive-hud[hidden], .touch-pad[hidden], .upg-panel[hidden] { display: none !important; }
+.enter-car {
+  background: rgba(181, 22, 27, 0.88) !important;
+  border-color: rgba(255, 140, 140, 0.55) !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+.drive-hud {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+  z-index: 12; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  pointer-events: none;
+}
+.drive-hud .cluster, .drive-hud .drive-actions, .drive-hud .hint { pointer-events: auto; }
+.cluster {
+  display: flex; align-items: center; gap: 16px;
+  padding: 10px 16px; border-radius: 16px;
+  background: rgba(12, 14, 19, 0.86); border: 1px solid rgba(255,255,255,0.10);
+  backdrop-filter: blur(12px); box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+}
+.tach { position: relative; width: 84px; height: 84px; }
+.tach svg { width: 84px; height: 84px; transform: rotate(135deg); }
+.tach-bg, .tach-fg { fill: none; stroke-width: 7; }
+.tach-bg { stroke: rgba(255,255,255,0.08); }
+.tach-fg { stroke: #d21f26; stroke-linecap: round; stroke-dashoffset: 245; }
+.tach-read { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.tach-read b { font-size: 16px; }
+.tach-read span, .speed span { font-size: 10px; color: #8c93a3; letter-spacing: 0.08em; text-transform: uppercase; }
+.speed-block { min-width: 92px; }
+.gear { font-size: 28px; font-weight: 650; line-height: 1; }
+.speed b { font-size: 22px; }
+.mode-pill { margin-top: 4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #ff9c9e; }
+.drive-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-width: min(720px, calc(100vw - 20px)); }
+.drive-actions button, .touch-pad button, .upg-panel button {
+  cursor: pointer; border: 1px solid rgba(255,255,255,0.14); background: rgba(12,14,19,0.86);
+  color: #e6e9f0; font-size: 12px; font-weight: 500; padding: 7px 11px; border-radius: 8px;
+}
+.drive-actions button.armed { background: #b5161b; border-color: #ff8a8a; }
+.hint { font-size: 11px; color: #8f97a8; }
+.touch-pad {
+  position: fixed; inset: auto 10px 118px 10px; z-index: 12;
+  display: flex; justify-content: space-between; pointer-events: none;
+}
+.touch-pad button { pointer-events: auto; min-width: 64px; min-height: 48px; touch-action: none; }
+.steer-btns, .pedals { display: flex; gap: 8px; }
+.upg-panel {
+  position: fixed; top: 0; right: 0; width: min(380px, 100vw); height: 100%;
+  z-index: 20; background: rgba(10, 12, 17, 0.94); border-left: 1px solid rgba(255,255,255,0.10);
+  backdrop-filter: blur(16px); padding: 20px 18px 28px; overflow: auto;
+  transform: translateX(8px); opacity: 0; transition: opacity .2s, transform .2s;
+}
+.upg-panel.open { transform: none; opacity: 1; }
+.upg-panel header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.upg-panel h2 { font-size: 20px; margin-top: 6px; }
+.upg-lead, .upg-credits { font-size: 12px; color: #9ea5b4; line-height: 1.45; margin: 8px 0 14px; }
+.upg-list { display: flex; flex-direction: column; gap: 8px; }
+.upg-card { text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px !important; }
+.upg-card strong { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #ff9c9e; }
+.upg-card span { font-size: 14px; }
+.upg-card small { color: #9ea5b4; font-weight: 400; }
+.upg-card em { font-style: normal; font-size: 11px; color: #8c93a3; }
+.upg-card.active, .seg button.active { background: rgba(255,255,255,0.16); border-color: #fff; }
+.upg-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; font-size: 12px; color: #c9ced9; }
+.seg { display: flex; gap: 4px; }
+.upg-actions { display: flex; gap: 8px; margin-top: 16px; }
+body.driving .controls { display: none; }
+body.driving .hud-top .sub { opacity: 0.7; }
+@media (max-width: 700px) {
+  .drive-hud { bottom: 8px; }
+  .hint { display: none; }
+  .cluster { padding: 8px 10px; }
+}

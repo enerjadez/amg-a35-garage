@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "defaultCatBack": "stock",
+  "catBacks": [
+    {
+      "id": "stock",
+      "name": "AMG Performance",
+      "maker": "Mercedes-AMG",
+      "valved": true,
+      "summary": "Factory OPF-back with exhaust flaps. Quiet and smooth closed; fuller midrange open.",
+      "character": "Muted low hum, little energy above 1.5 kHz when closed."
+    },
+    {
+      "id": "akrapovic",
+      "name": "Slip-On Line",
+      "maker": "Akrapovič",
+      "valved": true,
+      "summary": "Titanium slip-on using the factory valve. Richer, higher-frequency note, low drone.",
+      "character": "Clean metallic shimmer toward redline, crisp light crackles."
+    },
+    {
+      "id": "milltek",
+      "name": "Valved resonated",
+      "maker": "Milltek",
+      "valved": true,
+      "summary": "GPF-back resonated cat-back. Quiet cruise, rounded tone under load.",
+      "character": "Fuller stainless body, moderate crackle, resonator notch near cruise."
+    },
+    {
+      "id": "milltek-nr",
+      "name": "Non-resonated",
+      "maker": "Milltek",
+      "valved": false,
+      "summary": "Always-open non-resonated cat-back. Louder, rawer, some cruise drone.",
+      "character": "Low-mid body and upper-mid rasp; pops more exposed."
+    },
+    {
+      "id": "remus",
+      "name": "Racing GPF-back",
+      "maker": "Remus",
+      "valved": true,
+      "summary": "Deeper racing GPF-back with OE valve control. Sporty start-up and overrun.",
+      "character": "Low-mid growl, darker top end than Akrapovič, grunty burble."
+    },
+    {
+      "id": "armytrix",
+      "name": "Valvetronic",
+      "maker": "Armytrix",
+      "valved": true,
+      "summary": "Biggest closed/open contrast. Race path is a loud, deep wide-band roar.",
+      "character": "Heavy crackles and bass when open; refined when closed."
+    }
+  ],
+  "driveModes": ["comfort", "sport", "sport+"],
+  "valveModes": ["auto", "open", "closed"]
+}

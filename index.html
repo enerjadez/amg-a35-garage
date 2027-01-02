@@ -5,6 +5,7 @@
   <link rel="icon" href="data:,">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mercedes-AMG A 35 (W177) — Showroom</title>
+  <link rel="stylesheet" href="./drive.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { width: 100%; height: 100%; overflow: hidden; background: #090b0f; color: #eef0f4; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -66,7 +67,13 @@ if (["original", "v1", "garage"].includes(new URLSearchParams(location.search).g
       <span class="lbl">Tone</span>
       <button id="btn-tone">AgX</button>
     </div>
+    <div class="divider"></div>
+    <div class="group">
+      <button id="btn-enter" class="enter-car" type="button">Enter car</button>
+    </div>
   </div>
+  <div id="drive-root"></div>
+  <aside id="upg-panel" class="upg-panel" hidden></aside>
   <script type="module" src="./showroom.js"></script>
 </body>
 </html>

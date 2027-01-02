@@ -1,0 +1,121 @@
+{
+  "sampleRate": 48000,
+  "bands": [
+    "idle",
+    "low",
+    "mid",
+    "high",
+    "limiter"
+  ],
+  "layers": [
+    {
+      "file": "on_idle.mp3",
+      "rasp": "rasp_on_idle.mp3",
+      "load": "on",
+      "band": "idle",
+      "rpm": 1274.4,
+      "targetRpm": 1274,
+      "rms": 0.3028
+    },
+    {
+      "file": "off_idle.mp3",
+      "rasp": "rasp_off_idle.mp3",
+      "load": "off",
+      "band": "idle",
+      "rpm": 1010.7,
+      "targetRpm": 1011,
+      "rms": 0.2559
+    },
+    {
+      "file": "on_low.mp3",
+      "rasp": "rasp_on_low.mp3",
+      "load": "on",
+      "band": "low",
+      "rpm": 2109.4,
+      "targetRpm": 2109,
+      "rms": 0.3143
+    },
+    {
+      "file": "off_low.mp3",
+      "rasp": "rasp_off_low.mp3",
+      "load": "off",
+      "band": "low",
+      "rpm": 1933.6,
+      "targetRpm": 1934,
+      "rms": 0.3459
+    },
+    {
+      "file": "on_mid.mp3",
+      "rasp": "rasp_on_mid.mp3",
+      "load": "on",
+      "band": "mid",
+      "rpm": 3076.2,
+      "targetRpm": 3076,
+      "rms": 0.2749
+    },
+    {
+      "file": "off_mid.mp3",
+      "rasp": "rasp_off_mid.mp3",
+      "load": "off",
+      "band": "mid",
+      "rpm": 2988.3,
+      "targetRpm": 2988,
+      "rms": 0.3378
+    },
+    {
+      "file": "on_high.mp3",
+      "rasp": "rasp_on_high.mp3",
+      "load": "on",
+      "band": "high",
+      "rpm": 4570.3,
+      "targetRpm": 4570,
+      "rms": 0.2089
+    },
+    {
+      "file": "off_high.mp3",
+      "rasp": "rasp_off_high.mp3",
+      "load": "off",
+      "band": "high",
+      "rpm": 4218.8,
+      "targetRpm": 4219,
+      "rms": 0.1785
+    },
+    {
+      "file": "on_limiter.mp3",
+      "rasp": "rasp_on_limiter.mp3",
+      "load": "on",
+      "band": "limiter",
+      "rpm": 6240.2,
+      "targetRpm": 6240,
+      "rms": 0.1892
+    },
+    {
+      "file": "off_limiter.mp3",
+      "rasp": "rasp_off_limiter.mp3",
+      "load": "off",
+      "band": "limiter",
+      "rpm": 6284.2,
+      "targetRpm": 6284,
+      "rms": 0.1921
+    }
+  ],
+  "pops": [
+    "pop_0.mp3",
+    "pop_1.mp3",
+    "pop_2.mp3",
+    "pop_3.mp3",
+    "pop_4.mp3",
+    "pop_5.mp3",
+    "pop_6.mp3",
+    "pop_7.mp3",
+    "pop_8.mp3",
+    "pop_9.mp3",
+    "pop_10.mp3",
+    "pop_11.mp3"
+  ],
+  "burble": "burble.mp3",
+  "start": "start.mp3",
+  "turbo": "turbo.mp3",
+  "flutter": "flutter.mp3",
+  "ir": "garage_ir.wav"
+}
