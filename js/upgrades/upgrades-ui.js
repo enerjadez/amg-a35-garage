@@ -30,7 +30,7 @@ export function createUpgradesUi(panel, catalog, store, hooks) {
       <button type="button" id="upg-preview">Preview rev</button>
       <button type="button" id="upg-reset">Reset to stock</button>
     </div>
-    <p class="upg-credits">Engine loops, pops and bangs are cut from CC0 and CC-BY exhaust recordings. See CREDITS.md.</p>
+    <p class="upg-credits">Engine loops and overrun pops are cut from CC0 and CC-BY exhaust recordings. See CREDITS.md.</p>
   `;
 
   const list = panel.querySelector("#upg-list");

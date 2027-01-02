@@ -2,7 +2,7 @@
 
 The default page is the 3D showroom with the approved v5 Mercedes-AMG A35 model. Switch between Jupiter Red (589) and Patagonia Red metallic (993) using the paint controls or ?paint=jupiter and ?paint=patagonia. The original parts and repair guide is available at ?model=original (garage.html). The showroom model contains no image textures. The lighting is a procedurally generated CC0 studio HDR environment.
 
-Click **Enter car** (or the car itself) to drive a small loop on the showroom floor. WASD or arrow keys drive; on a phone, use the on-screen pedals. **R** revs, **RACE START** holds brake and throttle, **F** gets out once stopped. The Exhaust panel switches exhaust voicings (stock, Akrapovič, Milltek, Remus, Armytrix) and Comfort / Sport / Sport+ drive modes. Engine audio is layered from close-mic CC0 exhaust loops, with pops, bangs and a short garage reverb, and it starts only after that click. See [CREDITS.md](CREDITS.md).
+Click **Enter car** (or the car itself) to drive a small loop on the showroom floor. WASD or arrow keys drive; on a phone, use the on-screen pedals. **R** revs, **RACE START** holds brake and throttle, **F** gets out once stopped. The Exhaust panel switches exhaust voicings (stock, Akrapovič, Milltek, Remus, Armytrix) and Comfort / Sport / Sport+ drive modes. Engine audio is layered from close-mic CC0 exhaust loops in five RPM bands, with short overrun pops and a short garage reverb, and it starts only after that click. See [CREDITS.md](CREDITS.md).
 
 ## Original repair guide
 

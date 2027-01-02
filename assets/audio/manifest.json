@@ -1,193 +1,119 @@
 {
   "sampleRate": 48000,
+  "bands": [
+    "idle",
+    "low",
+    "mid",
+    "high",
+    "limiter"
+  ],
   "layers": [
     {
-      "file": "on_0850.mp3",
-      "rasp": "rasp_on_0850.mp3",
+      "file": "on_idle.mp3",
+      "rasp": "rasp_on_idle.mp3",
       "load": "on",
-      "rpm": 850,
-      "targetRpm": 850,
-      "measuredRpm": 878.9,
-      "rms": 0.2668
+      "band": "idle",
+      "rpm": 1274.4,
+      "targetRpm": 1274,
+      "rms": 0.3028
     },
     {
-      "file": "off_0850.mp3",
-      "rasp": "rasp_off_0850.mp3",
+      "file": "off_idle.mp3",
+      "rasp": "rasp_off_idle.mp3",
       "load": "off",
-      "rpm": 850,
-      "targetRpm": 850,
-      "measuredRpm": 878.9,
-      "rms": 0.2668
+      "band": "idle",
+      "rpm": 1010.7,
+      "targetRpm": 1011,
+      "rms": 0.2559
     },
     {
-      "file": "on_1300.mp3",
-      "rasp": "rasp_on_1300.mp3",
+      "file": "on_low.mp3",
+      "rasp": "rasp_on_low.mp3",
       "load": "on",
-      "rpm": 1300,
-      "targetRpm": 1300,
-      "measuredRpm": 1318.4,
-      "rms": 0.3126
+      "band": "low",
+      "rpm": 2109.4,
+      "targetRpm": 2109,
+      "rms": 0.3143
     },
     {
-      "file": "off_1300.mp3",
-      "rasp": "rasp_off_1300.mp3",
+      "file": "off_low.mp3",
+      "rasp": "rasp_off_low.mp3",
       "load": "off",
-      "rpm": 1300,
-      "targetRpm": 1300,
-      "measuredRpm": 1318.4,
-      "rms": 0.2512
+      "band": "low",
+      "rpm": 1933.6,
+      "targetRpm": 1934,
+      "rms": 0.3459
     },
     {
-      "file": "on_1800.mp3",
-      "rasp": "rasp_on_1800.mp3",
+      "file": "on_mid.mp3",
+      "rasp": "rasp_on_mid.mp3",
       "load": "on",
-      "rpm": 1800,
-      "targetRpm": 1800,
-      "measuredRpm": 1801.8,
-      "rms": 0.3113
+      "band": "mid",
+      "rpm": 3076.2,
+      "targetRpm": 3076,
+      "rms": 0.2749
     },
     {
-      "file": "off_1800.mp3",
-      "rasp": "rasp_off_1800.mp3",
+      "file": "off_mid.mp3",
+      "rasp": "rasp_off_mid.mp3",
       "load": "off",
-      "rpm": 1800,
-      "targetRpm": 1800,
-      "measuredRpm": 1845.7,
-      "rms": 0.346
+      "band": "mid",
+      "rpm": 2988.3,
+      "targetRpm": 2988,
+      "rms": 0.3378
     },
     {
-      "file": "on_2400.mp3",
-      "rasp": "rasp_on_2400.mp3",
+      "file": "on_high.mp3",
+      "rasp": "rasp_on_high.mp3",
       "load": "on",
-      "rpm": 2400,
-      "targetRpm": 2400,
-      "measuredRpm": 2373.0,
-      "rms": 0.3316
+      "band": "high",
+      "rpm": 4570.3,
+      "targetRpm": 4570,
+      "rms": 0.2089
     },
     {
-      "file": "off_2400.mp3",
-      "rasp": "rasp_off_2400.mp3",
+      "file": "off_high.mp3",
+      "rasp": "rasp_off_high.mp3",
       "load": "off",
-      "rpm": 2400,
-      "targetRpm": 2400,
-      "measuredRpm": 2373.0,
-      "rms": 0.253
+      "band": "high",
+      "rpm": 4218.8,
+      "targetRpm": 4219,
+      "rms": 0.1785
     },
     {
-      "file": "on_3100.mp3",
-      "rasp": "rasp_on_3100.mp3",
+      "file": "on_limiter.mp3",
+      "rasp": "rasp_on_limiter.mp3",
       "load": "on",
-      "rpm": 3100,
-      "targetRpm": 3100,
-      "measuredRpm": 3120.1,
-      "rms": 0.2759
+      "band": "limiter",
+      "rpm": 6240.2,
+      "targetRpm": 6240,
+      "rms": 0.1892
     },
     {
-      "file": "off_3100.mp3",
-      "rasp": "rasp_off_3100.mp3",
+      "file": "off_limiter.mp3",
+      "rasp": "rasp_off_limiter.mp3",
       "load": "off",
-      "rpm": 3100,
-      "targetRpm": 3100,
-      "measuredRpm": 3076.2,
-      "rms": 0.3445
-    },
-    {
-      "file": "on_3900.mp3",
-      "rasp": "rasp_on_3900.mp3",
-      "load": "on",
-      "rpm": 3900,
-      "targetRpm": 3900,
-      "measuredRpm": 3867.2,
-      "rms": 0.2532
-    },
-    {
-      "file": "off_3900.mp3",
-      "rasp": "rasp_off_3900.mp3",
-      "load": "off",
-      "rpm": 3900,
-      "targetRpm": 3900,
-      "measuredRpm": 3955.1,
-      "rms": 0.2325
-    },
-    {
-      "file": "on_4800.mp3",
-      "rasp": "rasp_on_4800.mp3",
-      "load": "on",
-      "rpm": 4800,
-      "targetRpm": 4800,
-      "measuredRpm": 4834.0,
-      "rms": 0.2166
-    },
-    {
-      "file": "off_4800.mp3",
-      "rasp": "rasp_off_4800.mp3",
-      "load": "off",
-      "rpm": 4800,
-      "targetRpm": 4800,
-      "measuredRpm": 5009.8,
-      "rms": 0.257
-    },
-    {
-      "file": "on_5600.mp3",
-      "rasp": "rasp_on_5600.mp3",
-      "load": "on",
-      "rpm": 5600,
-      "targetRpm": 5600,
-      "measuredRpm": 5361.3,
-      "rms": 0.2192
-    },
-    {
-      "file": "off_5600.mp3",
-      "rasp": "rasp_off_5600.mp3",
-      "load": "off",
-      "rpm": 5600,
-      "targetRpm": 5600,
-      "measuredRpm": 5712.9,
-      "rms": 0.2251
-    },
-    {
-      "file": "on_6400.mp3",
-      "rasp": "rasp_on_6400.mp3",
-      "load": "on",
-      "rpm": 6400,
-      "targetRpm": 6400,
-      "measuredRpm": 6416.0,
-      "rms": 0.1876
-    },
-    {
-      "file": "off_6400.mp3",
-      "rasp": "rasp_off_6400.mp3",
-      "load": "off",
-      "rpm": 6400,
-      "targetRpm": 6400,
-      "measuredRpm": 6416.0,
-      "rms": 0.1936
+      "band": "limiter",
+      "rpm": 6284.2,
+      "targetRpm": 6284,
+      "rms": 0.1921
     }
   ],
-  "bangs": [
-    "bang_0.mp3",
-    "bang_1.mp3",
-    "bang_2.mp3",
-    "bang_3.mp3",
-    "bang_4.mp3",
-    "bang_5.mp3",
-    "bang_6.mp3",
-    "bang_7.mp3",
-    "bang_8.mp3",
-    "bang_9.mp3"
+  "pops": [
+    "pop_0.mp3",
+    "pop_1.mp3",
+    "pop_2.mp3",
+    "pop_3.mp3",
+    "pop_4.mp3",
+    "pop_5.mp3",
+    "pop_6.mp3",
+    "pop_7.mp3",
+    "pop_8.mp3",
+    "pop_9.mp3",
+    "pop_10.mp3",
+    "pop_11.mp3"
   ],
-  "crackles": [
-    "crackle_0.mp3",
-    "crackle_1.mp3",
-    "crackle_2.mp3",
-    "crackle_3.mp3",
-    "crackle_4.mp3",
-    "crackle_5.mp3",
-    "crackle_6.mp3",
-    "crackle_7.mp3",
-    "crackle_8.mp3",
-    "crackle_9.mp3"
-  ],
+  "burble": "burble.mp3",
   "start": "start.mp3",
   "turbo": "turbo.mp3",
   "flutter": "flutter.mp3",

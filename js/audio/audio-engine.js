@@ -11,11 +11,15 @@ export function createAudioEngine() {
   let muted = false;
   let manifest = null;
   let layers = [];
-  let bangs = [];
-  let crackles = [];
+  let pops = [];
+  let burbleBuf = null;
   let startBuf = null;
   let flutterBuf = null;
   let turboVoice = null;
+  let jitterRpm = 1;
+  let jitterAmp = 1;
+  let jitterHz = 6;
+  let nextJitter = 0;
   let preset = EXHAUST_PRESETS.stock;
   let valveMode = "auto";
   let driveMode = "sport";
@@ -127,12 +131,7 @@ export function createAudioEngine() {
     dry.connect(sum);
     wet.connect(sum);
     sum.connect(comp);
-    // Bangs join after the compressor so they can punch through.
-    const punch = ctx.createGain();
-    punch.gain.value = 1;
-    comp.connect(punch);
-    drama.connect(punch);
-    punch.connect(limiter);
+    comp.connect(limiter);
     limiter.connect(ceiling);
     ceiling.connect(master);
     master.connect(ctx.destination);
@@ -181,20 +180,24 @@ export function createAudioEngine() {
     for (const layer of manifest.layers) {
       const buf = await loadBuffer(new URL(layer.file, base));
       const rasp = await loadBuffer(new URL(layer.rasp, base));
-      if (!grouped.has(layer.targetRpm)) grouped.set(layer.targetRpm, { rpm: layer.rpm, targetRpm: layer.targetRpm });
-      const slot = grouped.get(layer.targetRpm);
+      if (!grouped.has(layer.band)) grouped.set(layer.band, { band: layer.band, rpm: layer.rpm });
+      const slot = grouped.get(layer.band);
       slot[layer.load] = buf;
       slot[layer.load + "Rasp"] = rasp;
+      slot[layer.load + "Rpm"] = layer.rpm;
     }
-    layers = [...grouped.values()].sort((a, b) => a.rpm - b.rpm);
+    layers = [...grouped.values()].map((slot) => {
+      slot.rpm = ((slot.onRpm || slot.rpm) + (slot.offRpm || slot.rpm)) * 0.5;
+      return slot;
+    }).sort((a, b) => a.rpm - b.rpm);
     for (const layer of layers) {
       layer.onVoice = makeLoop(layer.on, nodes.input);
       layer.offVoice = makeLoop(layer.off || layer.on, nodes.input);
       layer.onRasp = makeLoop(layer.onRasp, nodes.input);
       layer.offRasp = makeLoop(layer.offRasp || layer.onRasp, nodes.input);
     }
-    for (const file of manifest.bangs || []) bangs.push(await loadBuffer(new URL(file, base)));
-    for (const file of manifest.crackles || []) crackles.push(await loadBuffer(new URL(file, base)));
+    for (const file of manifest.pops || []) pops.push(await loadBuffer(new URL(file, base)));
+    if (manifest.burble) burbleBuf = await loadBuffer(new URL(manifest.burble, base));
     startBuf = await loadBuffer(new URL(manifest.start, base));
     flutterBuf = await loadBuffer(new URL(manifest.flutter, base));
     const turboBuf = await loadBuffer(new URL(manifest.turbo, base));
@@ -225,21 +228,38 @@ export function createAudioEngine() {
   function setVoice(voice, gain, rate) {
     const now = ctx.currentTime;
     voice.gain.gain.setTargetAtTime(gain, now, 0.025);
-    const clamped = Math.max(0.72, Math.min(1.28, rate));
+    const clamped = Math.max(0.85, Math.min(1.15, rate));
     voice.src.playbackRate.setTargetAtTime(clamped, now, 0.03);
   }
 
-  function shot(buffer, gain, rate, delay, dest) {
+  function advanceJitter(rpm) {
+    const nowMs = performance.now();
+    if (nowMs >= nextJitter) {
+      const depth = 0.005 + Math.random() * 0.01;
+      jitterRpm = 1 + (Math.random() * 2 - 1) * depth;
+      jitterAmp = 1 + (Math.random() * 2 - 1) * depth;
+      jitterHz = 4 + Math.random() * 5;
+      nextJitter = nowMs + 1000 / jitterHz;
+    }
+    const cycle = 1 + 0.012 * Math.sin(performance.now() * 0.001 * (rpm / 30) * Math.PI * 2);
+    return { rpm: jitterRpm, amp: jitterAmp * cycle };
+  }
+
+  function shot(buffer, gain, rate, delay, dest, bright = false) {
     if (!buffer || gain <= 0.001) return;
     const src = ctx.createBufferSource();
     src.buffer = buffer;
     src.playbackRate.value = rate;
     const g = ctx.createGain();
     g.gain.value = gain;
+    const hp = ctx.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.value = bright ? 420 : 180;
     const tone = ctx.createBiquadFilter();
     tone.type = "lowpass";
-    tone.frequency.value = 7200;
-    src.connect(tone);
+    tone.frequency.value = bright ? 3600 : 5200;
+    src.connect(hp);
+    hp.connect(tone);
     tone.connect(g);
     g.connect(dest);
     src.start(ctx.currentTime + delay);
@@ -254,28 +274,30 @@ export function createAudioEngine() {
     return mode * (0.35 + 0.65 * valveAmount());
   }
 
-  function playCrackleBurst(count, gain) {
-    if (!crackles.length) return;
-    for (let i = 0; i < count; i++) {
-      const rate = 0.86 + Math.random() * 0.32;
-      const g = gain * (0.55 + Math.random() * 0.7);
-      shot(pick(crackles), g, rate, 0.02 + i * (0.045 + Math.random() * 0.07), nodes.drama);
+  function playPopBurst(count, gain) {
+    if (!pops.length) return;
+    const n = Math.max(1, Math.min(12, count | 0));
+    let t = 0.015;
+    for (let i = 0; i < n; i++) {
+      const rate = 0.92 + Math.random() * 0.18;
+      const g = gain * (0.62 + Math.random() * 0.38);
+      shot(pick(pops), g, rate, t, nodes.drama, true);
+      t += 0.028 + Math.random() * 0.055;
+    }
+    if (Math.random() > 0.62) {
+      shot(pick(pops), gain * 1.05, 1.08 + Math.random() * 0.1, t + 0.02, nodes.drama, true);
     }
   }
 
-  function playBang(gain) {
-    if (!bangs.length) return;
-    const rate = 0.84 + Math.random() * 0.28;
-    shot(pick(bangs), gain, rate, 0.01, nodes.drama);
-    if (Math.random() > 0.45) {
-      shot(pick(bangs), gain * 0.55, rate * (0.92 + Math.random() * 0.12), 0.09 + Math.random() * 0.08, nodes.drama);
-    }
+  function playBurble(gain) {
+    if (!burbleBuf) return;
+    shot(burbleBuf, gain, 0.96 + Math.random() * 0.08, 0.04, nodes.drama, true);
   }
 
   function playColdStart() {
     if (!started || !startBuf || coldStarted) return;
     coldStarted = true;
-    shot(startBuf, 0.72, 0.98 + Math.random() * 0.04, 0.02, nodes.drama);
+    shot(startBuf, 0.55, 0.98 + Math.random() * 0.04, 0.02, nodes.drama, false);
     fade = 0;
   }
 
@@ -295,24 +317,25 @@ export function createAudioEngine() {
     const gb = b === a ? 0 : Math.sin(t * Math.PI * 0.5);
     const spin = 0.4 + 0.6 * Math.min(1, Math.max(0, (rpm - 800) / 5400));
     const thrGain = 0.52 + 0.48 * throttle;
-    const body = preset.body * engineDuck * spin * thrGain;
+    const breath = advanceJitter(rpm);
+    const liveRpm = rpm * breath.rpm;
+    const body = preset.body * engineDuck * spin * thrGain * breath.amp;
     for (const layer of layers) {
       let onG = 0;
       let offG = 0;
-      let rate = 1;
       if (layer === a) {
         onG = ga * load;
         offG = ga * (1 - load);
-        rate = rpm / layer.rpm;
       } else if (layer === b) {
         onG = gb * load;
         offG = gb * (1 - load);
-        rate = rpm / layer.rpm;
       }
-      setVoice(layer.onVoice, onG * body, rate);
-      setVoice(layer.offVoice, offG * body * 0.92, rate);
-      setVoice(layer.onRasp, onG * raspMix * engineDuck, rate);
-      setVoice(layer.offRasp, offG * raspMix * 0.8 * engineDuck, rate);
+      const onRate = liveRpm / (layer.onRpm || layer.rpm);
+      const offRate = liveRpm / (layer.offRpm || layer.rpm);
+      setVoice(layer.onVoice, onG * body, onRate);
+      setVoice(layer.offVoice, offG * body * 0.92, offRate);
+      setVoice(layer.onRasp, onG * raspMix * engineDuck * breath.amp, onRate);
+      setVoice(layer.offRasp, offG * raspMix * 0.8 * engineDuck * breath.amp, offRate);
     }
 
     if (turboVoice) {
@@ -327,35 +350,33 @@ export function createAudioEngine() {
 
     if (events.some((e) => e.type === "liftoff") && nowMs - lastLift > 220) {
       lastLift = nowMs;
-      const hard = rpm > 4600;
-      const count = Math.round((driveMode === "sport+" ? 5 : driveMode === "comfort" ? 1 : 3) * preset.crackle * (0.45 + 0.55 * open));
-      playCrackleBurst(Math.max(0, count), 0.22 * preset.crackle * scale);
-      if (hard && preset.bang > 0.4) playBang(0.95 * preset.bang * scale);
-      if (flutterBuf && boost > 0.25) shot(flutterBuf, 0.28 * preset.turbo * scale, 0.9 + Math.random() * 0.2, 0.03, nodes.drama);
+      const want = driveMode === "sport+" ? 9 : driveMode === "comfort" ? 3 : 6;
+      const count = Math.round(want * (0.55 + 0.45 * preset.crackle) * (0.5 + 0.5 * open));
+      playPopBurst(Math.max(3, Math.min(12, count)), 0.16 * preset.crackle * scale);
+      playBurble(0.09 * preset.crackle * scale);
+      if (flutterBuf && boost > 0.25) shot(flutterBuf, 0.16 * preset.turbo * scale, 0.9 + Math.random() * 0.2, 0.03, nodes.drama, false);
     }
 
     if (events.some((e) => e.type === "shift") && nowMs - lastShift > 160) {
       lastShift = nowMs;
-      engineDuck = 0.18;
-      if (preset.bang > 0.35 || driveMode !== "comfort") {
-        playBang(0.8 * Math.max(0.35, preset.bang) * scale);
-        playCrackleBurst(driveMode === "sport+" ? 2 : 1, 0.16 * preset.crackle * scale);
+      engineDuck = 0.42;
+      if (driveMode !== "comfort" || preset.crackle > 0.4) {
+        playPopBurst(driveMode === "sport+" ? 2 : 1, 0.14 * Math.max(0.35, preset.crackle) * scale);
       }
     }
 
     if ((telemetry.limiterActive || events.some((e) => e.type === "limiter")) && nowMs - lastLimiter > 90) {
       lastLimiter = nowMs;
-      engineDuck = 0.35;
-      playCrackleBurst(1, 0.2 * preset.crackle * scale);
-      if (preset.bang > 0.6) playBang(0.28 * preset.bang * scale);
+      engineDuck = 0.55;
+      playPopBurst(1, 0.1 * preset.crackle * scale);
     }
 
     if (events.some((e) => e.type === "downshift") && nowMs - lastLift > 180) {
-      playCrackleBurst(driveMode === "sport+" ? 3 : 1, 0.14 * preset.crackle * scale);
+      playPopBurst(driveMode === "sport+" ? 3 : 2, 0.1 * preset.crackle * scale);
     }
 
     if (lastBoost - boost > 0.18 && flutterBuf && nowMs - lastLift > 120) {
-      shot(flutterBuf, 0.2 * preset.turbo * scale, 0.88 + Math.random() * 0.24, 0.0, nodes.drama);
+      shot(flutterBuf, 0.14 * preset.turbo * scale, 0.88 + Math.random() * 0.24, 0.0, nodes.drama, false);
     }
     lastBoost = boost;
     engineDuck += (1 - engineDuck) * 0.18;

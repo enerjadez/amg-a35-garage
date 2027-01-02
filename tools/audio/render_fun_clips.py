@@ -46,29 +46,39 @@ def load_bank():
         slot = layers.setdefault(item["targetRpm"], {"rpm": item["rpm"]})
         slot[item["load"]] = decode(AUDIO / item["file"])
         slot[item["load"] + "Rasp"] = decode(AUDIO / item["rasp"])
-    ordered = [layers[k] for k in sorted(layers)]
-    bangs = [decode(AUDIO / f) for f in manifest["bangs"]]
-    crackles = [decode(AUDIO / f) for f in manifest["crackles"]]
+    ordered = []
+    for band in manifest.get("bands", []):
+        slot = {"band": band}
+        rpms = []
+        for item in manifest["layers"]:
+            if item["band"] != band:
+                continue
+            slot[item["load"]] = decode(AUDIO / item["file"])
+            slot[item["load"] + "Rasp"] = decode(AUDIO / item["rasp"])
+            slot[item["load"] + "Rpm"] = item["rpm"]
+            rpms.append(item["rpm"])
+        slot["rpm"] = float(np.mean(rpms))
+        ordered.append(slot)
+    ordered.sort(key=lambda s: s["rpm"])
+    pops = [decode(AUDIO / f) for f in manifest["pops"]]
+    burble = decode(AUDIO / manifest["burble"])
     start = decode(AUDIO / manifest["start"])
     turbo = decode(AUDIO / manifest["turbo"])
     flutter = decode(AUDIO / manifest["flutter"])
     ir = decode(AUDIO / manifest["ir"])
-    return ordered, bangs, crackles, start, turbo, flutter, ir
+    return ordered, pops, burble, start, turbo, flutter, ir
 
 
 def read_loop(buf, pos, rate, n):
-    out = np.empty(n, dtype=np.float32)
     length = len(buf)
-    p = pos
-    for i in range(n):
-        i0 = int(p) % length
-        i1 = (i0 + 1) % length
-        frac = p - int(p)
-        out[i] = buf[i0] * (1 - frac) + buf[i1] * frac
-        p += rate
-        if p >= length:
-            p -= length * int(p // length)
-    return out, p % length
+    idx = pos + np.arange(n, dtype=np.float64) * rate
+    idx = np.mod(idx, length)
+    i0 = np.floor(idx).astype(np.int32)
+    frac = (idx - i0).astype(np.float32)
+    i1 = (i0 + 1) % length
+    out = buf[i0] * (1.0 - frac) + buf[i1] * frac
+    end = (pos + n * rate) % length
+    return out.astype(np.float32), float(end)
 
 
 def fft_eq(x, lp, bass_db, pres_db, pres_hz):
@@ -159,7 +169,7 @@ def timeline(seconds, sport_plus=False):
 def render(preset_name, seconds, seed, sport_plus=False):
     rng = np.random.default_rng(seed)
     p = PRESETS[preset_name]
-    layers, bangs, crackles, start, turbo, flutter, ir = BANK
+    layers, pops, burble, start, turbo, flutter, ir = BANK
     rpm, thr, events = timeline(seconds, sport_plus)
     n = len(rpm)
     body = np.zeros(n, dtype=np.float32)
@@ -197,19 +207,30 @@ def render(preset_name, seconds, seed, sport_plus=False):
         for layer, g in ((a, ga), (b, gb)):
             if g <= 0:
                 continue
-            rate = float(np.clip(r / layer["rpm"], 0.72, 1.28))
+            tsec = i / SR
+            depth = 0.005 + 0.01 * (0.5 + 0.5 * np.sin(tsec * 1.7 + seed))
+            hz = 4.0 + 5.0 * (0.5 + 0.5 * np.sin(tsec * 0.9 + seed * 0.3))
+            live = r * (1.0 + depth * np.sin(2 * np.pi * hz * tsec))
+            on_rate = float(np.clip(live / layer["onRpm"], 0.85, 1.15))
+            off_rate = float(np.clip(live / layer["offRpm"], 0.85, 1.15))
             pos = positions[id(layer)]
-            on, pos[0] = read_loop(layer["on"], pos[0], rate, nn)
-            off, pos[1] = read_loop(layer["off"], pos[1], rate, nn)
-            onr, pos[2] = read_loop(layer["onRasp"], pos[2], rate, nn)
-            offr, pos[3] = read_loop(layer["offRasp"], pos[3], rate, nn)
+            on, pos[0] = read_loop(layer["on"], pos[0], on_rate, nn)
+            off, pos[1] = read_loop(layer["off"], pos[1], off_rate, nn)
+            onr, pos[2] = read_loop(layer["onRasp"], pos[2], on_rate, nn)
+            offr, pos[3] = read_loop(layer["offRasp"], pos[3], off_rate, nn)
             acc_b += g * (on * load + off * (1 - load) * 0.92)
             acc_r += g * (onr * load + offr * (1 - load) * 0.8)
         spin = 0.38 + 0.62 * min(1.0, max(0.0, (r - 800) / 5400))
         thr_g = 0.5 + 0.5 * th
         start_duck = 0.22 if (i / SR) < 1.35 else 1.0
-        body[sl] = acc_b * p["body"] * spin * thr_g * start_duck * 0.72
-        rasp[sl] = acc_r * p["rasp"] * spin * thr_g * start_duck * 0.72
+        tsec = i / SR
+        depth = 0.005 + 0.01 * (0.5 + 0.5 * np.sin(tsec * 1.7 + seed))
+        hz = 4.0 + 5.0 * (0.5 + 0.5 * np.sin(tsec * 0.9 + seed * 0.3))
+        jitter = 1.0 + depth * np.sin(2 * np.pi * hz * tsec)
+        cycle = 1.0 + 0.012 * np.sin(2 * np.pi * (r / 30.0) * tsec)
+        breath = jitter * cycle
+        body[sl] = acc_b * p["body"] * spin * thr_g * start_duck * 0.72 * breath
+        rasp[sl] = acc_r * p["rasp"] * spin * thr_g * start_duck * 0.72 * breath
 
     # turbo whistle follows throttle
     turbo_g = np.clip(thr, 0, 1) * p["turbo"] * 0.55
@@ -220,42 +241,48 @@ def render(preset_name, seconds, seed, sport_plus=False):
         chunk, tpos = read_loop(turbo, tpos, 0.9, nn)
         turbo_track[i : i + nn] = chunk * turbo_g[i]
 
-    place(drama, start, 0.02, 0.62, 1.0)
-    mode = 1.35 if sport_plus else 0.85
+    place(drama, start, 0.02, 0.42, 1.0)
+    mode = 1.15 if sport_plus else 0.9
+    # Pops sit about 8 dB under the engine body.
+    pop_gain = 0.11 * mode
+
+    def pop_burst(when, count, gain):
+        t = when + 0.02
+        n_pops = int(np.clip(count, 1, 12))
+        for _k in range(n_pops):
+            clip = pops[int(rng.integers(0, len(pops)))]
+            place(drama, clip, t, gain * float(rng.uniform(0.62, 1.0)), float(rng.uniform(0.94, 1.08)))
+            t += float(rng.uniform(0.028, 0.08))
+        if rng.random() > 0.62:
+            clip = pops[int(rng.integers(0, len(pops)))]
+            place(drama, clip, t + 0.02, gain * 1.05, float(rng.uniform(1.06, 1.16)))
+
     for when, kind, erpm in events:
         if kind == "liftoff":
-            count = int(round((5 if sport_plus else 3) * p["crackle"]))
-            for k in range(max(1, count)):
-                clip = crackles[int(rng.integers(0, len(crackles)))]
-                place(drama, clip, when + 0.03 + k * float(rng.uniform(0.04, 0.1)), 0.28 * p["crackle"] * mode, float(rng.uniform(0.88, 1.16)))
-            if erpm > 4500 and p["bang"] > 0.35:
-                clip = bangs[int(rng.integers(0, len(bangs)))]
-                place(drama, clip, when + 0.02, 1.7 * p["bang"] * mode, float(rng.uniform(0.86, 1.12)))
-            place(drama, flutter, when + 0.04, 0.32 * p["turbo"] * mode, float(rng.uniform(0.9, 1.15)))
+            want = 9 if sport_plus else 6
+            count = int(round(want * (0.55 + 0.45 * min(1.2, p["crackle"]))))
+            pop_burst(when, max(3, min(12, count)), pop_gain * p["crackle"])
+            place(drama, burble, when + 0.05, 0.07 * p["crackle"] * mode, float(rng.uniform(0.96, 1.04)))
+            place(drama, flutter, when + 0.04, 0.14 * p["turbo"] * mode, float(rng.uniform(0.9, 1.15)))
         elif kind == "shift":
-            # ignition cut
             a = int(when * SR)
             b = min(n, a + int(0.08 * SR))
-            body[a:b] *= 0.2
-            rasp[a:b] *= 0.2
-            clip = bangs[int(rng.integers(0, len(bangs)))]
-            place(drama, clip, when + 0.05, 0.95 * max(0.4, p["bang"]) * mode, float(rng.uniform(0.9, 1.14)))
-            place(drama, crackles[int(rng.integers(0, len(crackles)))], when + 0.08, 0.22 * p["crackle"] * mode, 1.0)
+            body[a:b] *= 0.42
+            rasp[a:b] *= 0.42
+            pop_burst(when + 0.03, 2 if sport_plus else 1, pop_gain * max(0.4, p["crackle"]))
         elif kind == "limiter":
             a = int(when * SR)
             b = min(n, a + int(0.05 * SR))
-            body[a:b] *= 0.4
-            place(drama, crackles[int(rng.integers(0, len(crackles)))], when, 0.24 * p["crackle"] * mode, float(rng.uniform(0.9, 1.2)))
-            if p["bang"] > 0.6:
-                place(drama, bangs[int(rng.integers(0, len(bangs)))], when + 0.01, 0.32 * p["bang"] * mode, 1.05)
+            body[a:b] *= 0.55
+            pop_burst(when, 1, pop_gain * 0.7 * p["crackle"])
 
     engine = fft_eq(body + rasp, p["lp"], p["bass"], p["pres"], p["pres_hz"])
     engine = np.tanh(engine * p["drive"]) / np.tanh(p["drive"])
     # short garage tail
-    wet = np.convolve(engine + drama * 0.7, ir[: int(0.7 * SR)], mode="full")[:n]
+    wet = np.convolve(engine + drama * 0.45, ir[: int(0.7 * SR)], mode="full")[:n]
     wet /= np.max(np.abs(wet)) + 1e-6
     wet *= np.max(np.abs(engine)) + 1e-6
-    mix = engine * (1 - p["reverb"] * 0.35) + wet * p["reverb"] + drama * 1.35 + turbo_track
+    mix = engine * (1 - p["reverb"] * 0.35) + wet * p["reverb"] + drama * 0.72 + turbo_track
     mix = np.tanh(mix * 1.05) / np.tanh(1.05)
     return mix.astype(np.float32)
 
@@ -355,6 +382,12 @@ def main():
     print("showcase", report["armytrix_showcase"])
     wav.unlink()
     (ART / "a35_fun_measurements.json").write_text(json.dumps(report, indent=2) + "\n")
+    preview = ROOT / "assets/audio/previews"
+    preview.mkdir(parents=True, exist_ok=True)
+    for name in list(PRESETS) + ["armytrix_showcase"]:
+        src = ART / f"a35_fun_{name}.mp3"
+        (preview / src.name).write_bytes(src.read_bytes())
+    (preview / "a35_fun_measurements.json").write_text(json.dumps(report, indent=2) + "\n")
 
     # preset difference: max band delta
     names = list(PRESETS)
